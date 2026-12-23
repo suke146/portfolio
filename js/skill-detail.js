@@ -8,7 +8,6 @@ const levelText = {
     0: "現在勉強中",
 };
 
-// URL の ?name=HTML から、表示するスキルを探す
 const params = new URLSearchParams(location.search);
 const skillName = params.get("name");
 
@@ -30,7 +29,6 @@ if (skill) {
     document.title = `${skill.name}｜就活ポートフォリオ`;
     title.textContent = skill.name;
 
-    // 分野・レベル・資格などの根拠
     const group = document.createElement("span");
     group.textContent = groupName;
     meta.append(group);
@@ -53,7 +51,6 @@ if (skill) {
 
     document.querySelector("#skill-description").textContent = skill.description || "";
 
-    // 使用した作品：works.js の technologies にこのスキル名が入っている作品
     const list = document.querySelector("#skill-works");
     const usedIn = works.filter((work) => work.technologies.includes(skill.name));
 

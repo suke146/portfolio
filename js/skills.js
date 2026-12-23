@@ -1,10 +1,3 @@
-// スキルのデータ：skills.html で使う
-// level：3＝人に説明できる / 2＝問題なく扱える / 1＝参考のものがあれば使える / 0＝現在勉強中
-// level を null にしたスキルはページに表示されない（候補として置いておける）
-// 表示はレベルの高い順に自動で並ぶ（同じレベルはこのファイルに書いた順）
-// note：レベルの根拠になる授業・資格・経験（なければ空でよい）
-// description：スキルの説明（スキル名を押すと開く詳しいページに表示される）
-// 使った作品は works.js の technologies から自動で表示される
 export const skillGroups = [
     {
         name: "フロントエンド",
@@ -37,7 +30,7 @@ export const skillGroups = [
     {
         name: "バックエンド・データベース",
         skills: [
-            { name: "MySQL", level: 2, note: "", description: "広く使われているデータベースです。会員情報や商品情報などを表の形で保存し、SQL で検索・追加・更新・削除します。" },  
+            { name: "MySQL", level: 2, note: "", description: "広く使われているデータベースです。会員情報や商品情報などを表の形で保存し、SQL で検索・追加・更新・削除します。" },
             { name: "PostgreSQL", level: 1, note: "", description: "MySQL と並んでよく使われるデータベースです。機能が豊富で、大きめのシステムでも使われています。" },
             { name: "Node.js", level: 1, note: "", description: "JavaScript をサーバー側で動かすための仕組みです。画面とサーバーを同じ言語で書けるのが特徴です。" },
             { name: "SQL", level: 1, note: "", description: "データベースに命令するための言語です。データの検索・追加・更新・削除や、複数の表を組み合わせた取り出しを行います。" },

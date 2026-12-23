@@ -12,12 +12,11 @@ if (work) {
     document.title = `${work.title}｜就活ポートフォリオ`;
     title.textContent = work.title;
     meta.textContent = work.meta;
-    // 制作期間が【 】の仮の文のときは出さない
+
     if (work.period && !work.period.startsWith("【")) {
         document.querySelector("#work-period").textContent = `制作期間：${work.period}`;
     }
 
-    // 画像（あるときだけ）
     if (work.image) {
         const figure = document.querySelector("#work-figure");
         const img = figure.querySelector("img");
@@ -30,14 +29,12 @@ if (work) {
     document.querySelector("#work-role").textContent = work.roleDetail;
     document.querySelector("#work-effort").textContent = work.effort;
 
-    // 使用技術がまだなく、代わりの文（techNote）があればそれを表示する
     if (work.technologies.length === 0 && work.techNote) {
         const note = document.createElement("p");
         note.textContent = work.techNote;
         document.querySelector("#work-stack").replaceWith(note);
     }
 
-    // 使用技術：役割（techRoles）が書いてあれば「技術名：役割」の一覧、なければバッジで表示
     const stack = document.querySelector("#work-stack");
     if (work.techRoles) {
         const roles = document.createElement("dl");
@@ -62,7 +59,6 @@ if (work) {
         }
     }
 
-    // デモへのリンク（あるときだけ）
     if (work.demoUrl) {
         const link = document.createElement("a");
         link.href = work.demoUrl;

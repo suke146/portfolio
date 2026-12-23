@@ -1,17 +1,11 @@
-/* =========================================================
-   就活ポートフォリオ 共通スタイル
-   テーマ：生成りの方眼紙（エンジニアの設計ノート）に紺の文字
-   色を変えたいときは、下の :root の値だけ書き換える
-   ========================================================= */
-
 :root {
-    --bg: #f8f5ef;          /* 背景：生成り */
-    --surface: #fffdfa;     /* 箱の中 */
-    --grid: #e7e1d4;        /* 方眼の線 */
-    --line: #cfc8b8;        /* 枠線 */
-    --text: #132344;        /* 本文：紺 */
-    --muted: #5a6684;       /* 補足の文字 */
-    --accent: #d99a2b;      /* アクセント：線や印だけに使う山吹色 */
+    --bg: #f8f5ef;
+    --surface: #fffdfa;
+    --grid: #e7e1d4;
+    --line: #cfc8b8;
+    --text: #132344;
+    --muted: #5a6684;
+    --accent: #d99a2b;
     --mono: Consolas, "SFMono-Regular", Menlo, monospace;
     --sans: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
 }
@@ -53,7 +47,6 @@ h3 {
     line-height: 1.3;
 }
 
-/* ---------- ヘッダー ---------- */
 .site-header {
     position: sticky;
     top: 0;
@@ -90,7 +83,6 @@ h3 {
     border-bottom-color: var(--accent);
 }
 
-/* ---------- ページ共通 ---------- */
 main {
     max-width: 880px;
     margin: 0 auto;
@@ -103,7 +95,6 @@ main > h1,
     font-size: 2rem;
 }
 
-/* 箱（自己紹介の各欄・作品カード・作品詳細の各欄） */
 .top-section,
 .work-card,
 .detail section {
@@ -143,7 +134,6 @@ main > h1,
     font-size: 0.9rem;
 }
 
-/* ---------- 使用技術などのラベル ---------- */
 .stack {
     display: flex;
     flex-wrap: wrap;
@@ -161,7 +151,6 @@ main > h1,
     font-size: 0.85rem;
 }
 
-/* ---------- ボタン型のリンク ---------- */
 .button-link,
 .demo-link {
     display: inline-block;
@@ -180,7 +169,6 @@ main > h1,
     color: var(--surface);
 }
 
-/* ---------- 作品紹介（一覧） ---------- */
 #works-list {
     display: grid;
     gap: 16px;
@@ -206,7 +194,6 @@ main > h1,
     font-size: 0.9rem;
 }
 
-/* ---------- 作品詳細 ---------- */
 .work-period {
     margin: 0;
     color: var(--muted);
@@ -235,7 +222,6 @@ main > h1,
     font-size: 0.85rem;
 }
 
-/* ---------- 自己紹介：スキル・作品・資格 ---------- */
 .skills-list,
 .works-summary,
 .certs-list {
@@ -296,7 +282,6 @@ main > h1,
     content: "）";
 }
 
-/* ---------- フッター ---------- */
 .site-footer {
     padding: 20px 24px;
     border-top: 1px solid var(--line);
@@ -309,15 +294,11 @@ main > h1,
     margin: 0;
 }
 
-/* =========================================================
-   トップページ
-   ========================================================= */
 main.home {
     max-width: none;
     padding: 0 0 64px;
 }
 
-/* ---------- 大見出し：方眼紙の上に大きな文字 ---------- */
 .hero {
     padding: 56px max(24px, calc((100% - 832px) / 2)) 48px;
     border-bottom: 2px solid var(--text);
@@ -353,7 +334,7 @@ main.home {
 
 .hero .hero-lead {
     margin: 16px 0 0;
-    word-break: auto-phrase; /* 対応ブラウザでは「工夫」のような言葉の途中で改行しない */
+    word-break: auto-phrase;
     padding-left: 16px;
     border-left: 4px solid var(--accent);
 }
@@ -365,7 +346,6 @@ main.home {
     font-size: 0.9rem;
 }
 
-/* ---------- トップの各欄 ---------- */
 .home-section {
     max-width: 880px;
     margin: 0 auto;
@@ -388,7 +368,6 @@ main.home {
     background: var(--line);
 }
 
-/* 自己紹介のまとめ */
 .profile-list {
     display: grid;
     gap: 0;
@@ -419,7 +398,6 @@ main.home {
     font-weight: 700;
 }
 
-/* スキル */
 .home-skills {
     display: flex;
     flex-wrap: wrap;
@@ -437,7 +415,6 @@ main.home {
     font-weight: 700;
 }
 
-/* 作品ピックアップ */
 .home-works {
     display: grid;
     gap: 20px;
@@ -476,9 +453,6 @@ main.home {
     margin: 0 0 16px;
 }
 
-/* =========================================================
-   スマホ
-   ========================================================= */
 @media (max-width: 600px) {
     .site-header {
         padding: 12px 16px;
@@ -516,9 +490,6 @@ main.home {
     }
 }
 
-/* =========================================================
-   自己紹介・スキル・仕事のスタイル
-   ========================================================= */
 .page-lead {
     margin: -8px 0 0;
     color: var(--muted);
@@ -530,7 +501,6 @@ main.home {
     font-weight: 700;
 }
 
-/* 実績・担当した業務、得意な領域 */
 .career-list,
 .area-list {
     display: grid;
@@ -562,7 +532,6 @@ main.home {
     font-weight: 400;
 }
 
-/* 仕事の進め方：順番がある手順なので番号を付ける */
 .process-list {
     display: grid;
     gap: 16px;
@@ -597,7 +566,6 @@ main.home {
     font-weight: 700;
 }
 
-/* スキルレベルのメーター（●●○） */
 .level {
     display: inline-flex;
     gap: 4px;
@@ -662,7 +630,6 @@ main.home {
     font-size: 0.9rem;
 }
 
-/* 次のページへのリンク */
 .page-next {
     margin-top: 40px;
     text-align: right;
@@ -688,19 +655,15 @@ main.home {
     }
 }
 
-/* スキルページから資格の一覧へのリンク */
 .cert-link {
     margin: 24px 0 0;
     color: var(--muted);
 }
 
-/* ページ内リンクで飛んだとき、見出しが固定ヘッダーに隠れないようにする */
 .top-section h2 {
     scroll-margin-top: 96px;
 }
 
-
-/* スキル一覧：名前はスキルの詳しいページへのリンク */
 .skill-table a.skill-name {
     text-decoration: none;
 }
@@ -716,7 +679,6 @@ main.home {
     text-decoration-color: var(--accent);
 }
 
-/* スキルの詳しいページ */
 .skill-page-meta {
     display: flex;
     flex-wrap: wrap;
@@ -771,7 +733,6 @@ main.home {
     color: var(--muted);
 }
 
-/* トップのスキル：押すとスキルの詳しいページへ */
 .home-skills li {
     padding: 0;
 }
@@ -788,7 +749,6 @@ main.home {
     color: var(--surface);
 }
 
-/* 名前のふりがな：名前より小さく、スマホでは名前の下に回る */
 .hero .hero-kana {
     display: inline-block;
     margin-left: 0.4em;
@@ -796,7 +756,6 @@ main.home {
     vertical-align: 0.2em;
 }
 
-/* 作品詳細：使用技術と役割の一覧 */
 .tech-roles {
     display: grid;
     gap: 8px;

@@ -11,8 +11,7 @@ const levelText = {
 const area = document.querySelector("#skill-groups");
 
 for (const group of skillGroups) {
-    // レベルを入れたスキルだけを表示する（null は候補なので出さない）
-    // レベルの高い順に並べる（同じレベルは skills.js に書いた順のまま）
+
     const shownSkills = group.skills
         .filter((skill) => skill.level !== null && skill.level !== undefined)
         .sort((a, b) => b.level - a.level);
@@ -30,7 +29,6 @@ for (const group of skillGroups) {
     for (const skill of shownSkills) {
         const li = document.createElement("li");
 
-        // スキル名を押すと、そのスキルの詳しいページ（skill.html）を開く
         const name = document.createElement("a");
         name.className = "skill-name";
         name.href = `./skill.html?name=${encodeURIComponent(skill.name)}`;
@@ -40,7 +38,7 @@ for (const group of skillGroups) {
         level.className = "skill-level";
         const meter = document.createElement("span");
         meter.className = "level";
-        // 0 も「現在勉強中」として表示するので、null（未設定）かどうかで判定する
+
         if (skill.level !== null && skill.level !== undefined) {
             meter.dataset.level = skill.level;
             level.append(meter, levelText[skill.level]);
@@ -48,7 +46,6 @@ for (const group of skillGroups) {
             level.append(meter, "【レベル未設定】");
         }
 
-        // 根拠：資格のメモと、その技術を使った作品
         const detail = document.createElement("span");
         detail.className = "skill-detail";
         const usedIn = works.filter((work) => work.technologies.includes(skill.name));

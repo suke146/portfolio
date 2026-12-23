@@ -12,7 +12,7 @@ for (const work of works) {
 
     card.querySelector(".work-description").textContent = work.description;
     card.querySelector(".work-role").textContent = work.role;
-    // 制作期間が【 】の仮の文のときは、その行ごと出さない
+
     if (work.period && !work.period.startsWith("【")) {
         card.querySelector(".work-period").textContent = work.period;
     } else {

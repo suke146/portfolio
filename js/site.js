@@ -1,6 +1,4 @@
-// サイト共通の設定
-// 更新したら、この日付だけ書き換えれば全ページの「最終更新」が変わる
-const UPDATED = "2026-12-23";
+const UPDATED = "2026-12-24";
 
 const time = document.querySelector("#updated");
 if (time) {
