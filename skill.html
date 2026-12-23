@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スキル詳細｜就活ポートフォリオ</title>
+    <meta name="description" content="紀野耕佑のスキルの詳細と、そのスキルを使った作品。">
+    <meta property="og:title" content="スキル詳細｜就活ポートフォリオ">
+    <meta property="og:description" content="紀野耕佑のスキルの詳細と、そのスキルを使った作品。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="profile">
+            <a href="./index.html">トップ</a>
+        </div>
+
+        <nav aria-label="メインメニュー">
+            <a href="./about.html">自己紹介</a>
+            <a href="./skills.html" aria-current="page">スキル</a>
+            <a href="./style.html">仕事のスタイル</a>
+            <a href="./list.html">作品紹介</a>
+        </nav>
+    </header>
+
+    <main class="detail">
+        <a href="./skills.html">スキル一覧へ戻る</a>
+        <h1 id="skill-title">スキル詳細</h1>
+        <p id="skill-meta" class="skill-page-meta"></p>
+
+        <div id="skill-content" hidden>
+            <section aria-labelledby="skill-about-title">
+                <h2 id="skill-about-title">説明</h2>
+                <p id="skill-description"></p>
+            </section>
+
+            <section aria-labelledby="skill-works-title">
+                <h2 id="skill-works-title">使用した作品</h2>
+                <ul id="skill-works" class="skill-works-list"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>最終更新：<time id="updated"></time></p>
+    </footer>
+
+    <script type="module" src="./js/skill-detail.js"></script>
+    <script src="./js/site.js"></script>
+</body>
+</html>

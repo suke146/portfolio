@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品詳細｜就活ポートフォリオ</title>
+    <meta name="description" content="紀野耕佑の作品の詳細。作品概要、担当、頑張った点、使用技術。">
+    <meta property="og:title" content="作品詳細｜就活ポートフォリオ">
+    <meta property="og:description" content="紀野耕佑の作品の詳細。作品概要、担当、頑張った点、使用技術。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="profile">
+            <a href="../index.html">トップ</a>
+        </div>
+
+        <nav aria-label="メインメニュー">
+            <a href="../about.html">自己紹介</a>
+            <a href="../skills.html">スキル</a>
+            <a href="../style.html">仕事のスタイル</a>
+            <a href="../list.html">作品紹介</a>
+        </nav>
+    </header>
+
+    <main class="detail">
+        <a href="../list.html">作品紹介へ戻る</a>
+        <h1 id="work-title">作品詳細</h1>
+        <p id="work-meta" class="work-meta"></p>
+        <p id="work-period" class="work-period"></p>
+
+        <div id="work-content" hidden>
+            <figure id="work-figure" hidden>
+                <img width="640" height="240" alt="">
+                <figcaption>制作イメージ</figcaption>
+            </figure>
+
+            <section>
+                <h2>作品概要</h2>
+                <p id="work-overview"></p>
+            </section>
+
+            <section>
+                <h2>自分の担当</h2>
+                <p id="work-role"></p>
+            </section>
+
+            <section>
+                <h2>頑張った点</h2>
+                <p id="work-effort"></p>
+            </section>
+
+            <section>
+                <h2>使用技術</h2>
+                <ul id="work-stack" class="stack" aria-label="作品の技術構成"></ul>
+                <div id="demo-link"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>最終更新：<time id="updated"></time></p>
+    </footer>
+
+
+    <script type="module" src="../js/detail.js"></script>
+    <script src="../js/site.js"></script>
+</body>
+</html>

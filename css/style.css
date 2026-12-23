@@ -1,0 +1,826 @@
+/* =========================================================
+   就活ポートフォリオ 共通スタイル
+   テーマ：生成りの方眼紙（エンジニアの設計ノート）に紺の文字
+   色を変えたいときは、下の :root の値だけ書き換える
+   ========================================================= */
+
+:root {
+    --bg: #f8f5ef;          /* 背景：生成り */
+    --surface: #fffdfa;     /* 箱の中 */
+    --grid: #e7e1d4;        /* 方眼の線 */
+    --line: #cfc8b8;        /* 枠線 */
+    --text: #132344;        /* 本文：紺 */
+    --muted: #5a6684;       /* 補足の文字 */
+    --accent: #d99a2b;      /* アクセント：線や印だけに使う山吹色 */
+    --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+    --sans: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.8;
+}
+
+a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--muted);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.3;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    background: rgba(248, 245, 239, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid var(--text);
+}
+
+.site-header nav {
+    display: flex;
+    gap: 24px;
+}
+
+.site-header a {
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    padding-bottom: 2px;
+    border-bottom: 3px solid transparent;
+}
+
+.site-header a:hover {
+    color: var(--text);
+    border-bottom-color: var(--grid);
+}
+
+.site-header a[aria-current="page"] {
+    border-bottom-color: var(--accent);
+}
+
+/* ---------- ページ共通 ---------- */
+main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+}
+
+main > h1,
+.detail h1 {
+    margin: 8px 0 24px;
+    font-size: 2rem;
+}
+
+/* 箱（自己紹介の各欄・作品カード・作品詳細の各欄） */
+.top-section,
+.work-card,
+.detail section {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.top-section h2,
+.detail section h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+}
+
+.top-section h2::before,
+.detail section h2::before {
+    content: "";
+    width: 4px;
+    height: 1.1em;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.top-section p,
+.detail section p {
+    margin: 0;
+}
+
+.top-section .note {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- 使用技術などのラベル ---------- */
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.badge {
+    padding: 2px 12px;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 0.85rem;
+}
+
+/* ---------- ボタン型のリンク ---------- */
+.button-link,
+.demo-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 20px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--surface);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button-link:hover,
+.demo-link:hover {
+    background: var(--muted);
+    color: var(--surface);
+}
+
+/* ---------- 作品紹介（一覧） ---------- */
+#works-list {
+    display: grid;
+    gap: 16px;
+}
+
+#works-list .work-card {
+    margin-top: 0;
+    border-left: 4px solid var(--accent);
+}
+
+.work-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+}
+
+.work-card p {
+    margin: 0;
+}
+
+.work-card p + p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- 作品詳細 ---------- */
+.work-period {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.work-meta {
+    margin: -12px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.detail figure {
+    margin: 24px 0 0;
+}
+
+.detail img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.detail figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- 自己紹介：スキル・作品・資格 ---------- */
+.skills-list,
+.works-summary,
+.certs-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills-list li,
+.works-summary li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.skills-list .badge {
+    min-width: 100px;
+    text-align: center;
+}
+
+.skill-works,
+.work-meta-inline {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.works-summary a {
+    font-weight: 700;
+}
+
+.certs-list li {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 12px;
+    align-items: baseline;
+}
+
+.cert-date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.cert-org {
+    margin-left: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.cert-org::before {
+    content: "（";
+}
+
+.cert-org::after {
+    content: "）";
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* =========================================================
+   トップページ
+   ========================================================= */
+main.home {
+    max-width: none;
+    padding: 0 0 64px;
+}
+
+/* ---------- 大見出し：方眼紙の上に大きな文字 ---------- */
+.hero {
+    padding: 56px max(24px, calc((100% - 832px) / 2)) 48px;
+    border-bottom: 2px solid var(--text);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: -1px -1px;
+}
+
+.hero .hero-name {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero .hero-school {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.hero .hero-title {
+    margin: 28px 0 0;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero .hero-lead {
+    margin: 16px 0 0;
+    word-break: auto-phrase; /* 対応ブラウザでは「工夫」のような言葉の途中で改行しない */
+    padding-left: 16px;
+    border-left: 4px solid var(--accent);
+}
+
+.scroll-hint {
+    justify-self: start;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- トップの各欄 ---------- */
+.home-section {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 24px 0;
+    scroll-margin-top: 64px;
+}
+
+.home-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+}
+
+.home-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+/* 自己紹介のまとめ */
+.profile-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+}
+
+.profile-list div {
+    display: grid;
+    grid-template-columns: 8em 1fr;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+.profile-list dt {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.profile-list dd {
+    margin: 0;
+}
+
+.more-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 700;
+}
+
+/* スキル */
+.home-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-skills li {
+    padding: 6px 16px;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    background: var(--surface);
+    font-weight: 700;
+}
+
+/* 作品ピックアップ */
+.home-works {
+    display: grid;
+    gap: 20px;
+}
+
+.home-work {
+    padding: 24px 24px 24px 28px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.home-work .home-work-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.home-work h3 {
+    margin: 4px 0 8px;
+    font-size: 1.5rem;
+}
+
+.home-work h3 a {
+    text-decoration: none;
+}
+
+.home-work h3 a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+.home-work p {
+    margin: 0 0 16px;
+}
+
+/* =========================================================
+   スマホ
+   ========================================================= */
+@media (max-width: 600px) {
+    .site-header {
+        padding: 12px 16px;
+    }
+
+    .site-header nav {
+        gap: 16px;
+    }
+
+    main {
+        padding: 32px 16px 48px;
+    }
+
+    .hero {
+        padding: 48px 16px;
+    }
+
+    .home-section {
+        padding: 48px 16px 0;
+    }
+
+    .profile-list div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .certs-list li {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .cert-org {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+/* =========================================================
+   自己紹介・スキル・仕事のスタイル
+   ========================================================= */
+.page-lead {
+    margin: -8px 0 0;
+    color: var(--muted);
+}
+
+.top-section .lead-text {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* 実績・担当した業務、得意な領域 */
+.career-list,
+.area-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.career-list li,
+.area-list li {
+    padding-left: 16px;
+    border-left: 2px solid var(--line);
+}
+
+.top-section .career-name,
+.top-section .area-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+
+.career-name span {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+/* 仕事の進め方：順番がある手順なので番号を付ける */
+.process-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.process-list li {
+    position: relative;
+    padding-left: 48px;
+    counter-increment: step;
+}
+
+.process-list li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--surface);
+    font-weight: 700;
+}
+
+.top-section .process-name {
+    font-weight: 700;
+}
+
+/* スキルレベルのメーター（●●○） */
+.level {
+    display: inline-flex;
+    gap: 4px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.level::before,
+.level::after,
+.level {
+    --on: var(--text);
+    --off: var(--grid);
+}
+
+.level {
+    width: 52px;
+    height: 12px;
+    background:
+        radial-gradient(circle 6px at 6px 6px, var(--c1, var(--off)) 98%, transparent) 0 0 / 20px 12px no-repeat,
+        radial-gradient(circle 6px at 6px 6px, var(--c2, var(--off)) 98%, transparent) 20px 0 / 20px 12px no-repeat,
+        radial-gradient(circle 6px at 6px 6px, var(--c3, var(--off)) 98%, transparent) 40px 0 / 12px 12px no-repeat;
+}
+
+.level[data-level="1"] { --c1: var(--accent); }
+.level[data-level="2"] { --c1: var(--accent); --c2: var(--accent); }
+.level[data-level="3"] { --c1: var(--accent); --c2: var(--accent); --c3: var(--accent); }
+
+.level-legend {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-table {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-table li {
+    display: grid;
+    grid-template-columns: 9em 16em 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grid);
+}
+
+.skill-table li:last-child {
+    border-bottom: none;
+}
+
+.skill-name {
+    font-weight: 700;
+}
+
+.skill-detail {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* 次のページへのリンク */
+.page-next {
+    margin-top: 40px;
+    text-align: right;
+}
+
+.page-next a {
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .site-header nav {
+        flex-wrap: wrap;
+        gap: 4px 16px;
+    }
+
+    .skill-table li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}
+
+/* スキルページから資格の一覧へのリンク */
+.cert-link {
+    margin: 24px 0 0;
+    color: var(--muted);
+}
+
+/* ページ内リンクで飛んだとき、見出しが固定ヘッダーに隠れないようにする */
+.top-section h2 {
+    scroll-margin-top: 96px;
+}
+
+
+/* スキル一覧：名前はスキルの詳しいページへのリンク */
+.skill-table a.skill-name {
+    text-decoration: none;
+}
+
+.skill-table a.skill-name::after {
+    content: "›";
+    margin-left: 6px;
+    color: var(--accent);
+}
+
+.skill-table a.skill-name:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+/* スキルの詳しいページ */
+.skill-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin: -12px 0 0;
+    color: var(--muted);
+}
+
+.skill-page-meta .skill-level {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.skill-works-list {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-works-list li {
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.top-section .skill-work-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.skill-works-list h3 {
+    margin: 2px 0 6px;
+    font-size: 1.2rem;
+}
+
+.skill-works-list h3 a {
+    text-decoration: none;
+}
+
+.skill-works-list h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+}
+
+.top-section .empty-note {
+    color: var(--muted);
+}
+
+/* トップのスキル：押すとスキルの詳しいページへ */
+.home-skills li {
+    padding: 0;
+}
+
+.home-skills a {
+    display: block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.home-skills a:hover {
+    background: var(--text);
+    color: var(--surface);
+}
+
+/* 名前のふりがな：名前より小さく、スマホでは名前の下に回る */
+.hero .hero-kana {
+    display: inline-block;
+    margin-left: 0.4em;
+    font-size: 0.5em;
+    vertical-align: 0.2em;
+}
+
+/* 作品詳細：使用技術と役割の一覧 */
+.tech-roles {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.tech-roles div {
+    display: grid;
+    grid-template-columns: 11em 1fr;
+    gap: 12px;
+    align-items: center;
+}
+
+.tech-roles dt {
+    justify-self: start;
+}
+
+.tech-roles dd {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .tech-roles div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+}

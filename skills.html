@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スキル｜就活ポートフォリオ</title>
+    <meta name="description" content="紀野耕佑のスキル一覧。使える言語・ツールと、それぞれのレベル。">
+    <meta property="og:title" content="スキル｜就活ポートフォリオ">
+    <meta property="og:description" content="紀野耕佑のスキル一覧。使える言語・ツールと、それぞれのレベル。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="profile">
+            <a href="./index.html">トップ</a>
+        </div>
+
+        <nav aria-label="メインメニュー">
+            <a href="./about.html">自己紹介</a>
+            <a href="./skills.html" aria-current="page">スキル</a>
+            <a href="./style.html">仕事のスタイル</a>
+            <a href="./list.html">作品紹介</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>スキル</h1>
+        <p class="page-lead">使える言語・ツールと、それぞれどのくらい使えるかです。</p>
+
+        <section class="top-section" aria-labelledby="level-title">
+            <h2 id="level-title">レベルの目安</h2>
+            <ul class="level-legend">
+                <li><span class="level" data-level="3"></span>人に説明できる</li>
+                <li><span class="level" data-level="2"></span>問題なく扱える</li>
+                <li><span class="level" data-level="1"></span>参考のものがあれば使える</li>
+                <li><span class="level" data-level="0"></span>現在勉強中</li>
+            </ul>
+        </section>
+
+        <!-- 中身は js/skills.js から自動で作る -->
+        <div id="skill-groups"></div>
+
+        <section class="top-section" aria-labelledby="courses-title">
+            <h2 id="courses-title">授業で学んだこと</h2>
+            <!-- 授業を追加するときは <li> を1行増やす -->
+            <ul class="stack" aria-label="履修した授業">
+                <li class="badge">MOS Word</li>
+                <li class="badge">MOS Excel</li>
+                <li class="badge">数学物理基礎</li>
+                <li class="badge">ウェブ基礎／HTML・CSS基礎</li>
+                <li class="badge">企画基礎</li>
+                <li class="badge">アルゴリズム</li>
+                <li class="badge">JavaScript入門</li>
+                <li class="badge">システム開発入門</li>
+                <li class="badge">Webアプリ開発入門</li>
+                <li class="badge">AI活動プログラミング基礎</li>
+                <li class="badge">ITパスポート</li>
+                <li class="badge">基本情報対策</li>
+                <li class="badge">開発言語実践システム開発実習</li>
+                <li class="badge">AWS演習</li>
+                <li class="badge">企画設計実践</li>
+                <li class="badge">制作実習</li>
+                <li class="badge">システム開発実習</li>
+                <li class="badge">Webサーバー演習</li>
+                <li class="badge">DB設計</li>
+                <li class="badge">卒業進級制作</li>
+            </ul>
+        </section>
+
+        <p class="cert-link">取得した資格の一覧は、<a href="./about.html#certs-title">自己紹介ページの「資格」</a>にあります。</p>
+
+        <nav class="page-next" aria-label="次のページ">
+            <a href="./style.html">次へ：仕事のスタイル</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>最終更新：<time id="updated"></time></p>
+    </footer>
+
+    <script type="module" src="./js/skills-page.js"></script>
+    <script src="./js/site.js"></script>
+</body>
+</html>

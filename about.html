@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自己紹介｜就活ポートフォリオ</title>
+    <meta name="description" content="紀野耕佑の自己紹介。プロフィール、大切にしていること、実績・担当した業務、資格、趣味。">
+    <meta property="og:title" content="自己紹介｜就活ポートフォリオ">
+    <meta property="og:description" content="紀野耕佑の自己紹介。プロフィール、大切にしていること、実績・担当した業務、資格、趣味。">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="profile">
+            <a href="./index.html">トップ</a>
+        </div>
+
+        <nav aria-label="メインメニュー">
+            <a href="./about.html" aria-current="page">自己紹介</a>
+            <a href="./skills.html">スキル</a>
+            <a href="./style.html">仕事のスタイル</a>
+            <a href="./list.html">作品紹介</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>自己紹介</h1>
+
+        <section class="top-section" aria-labelledby="about-title">
+            <h2 id="about-title">プロフィール</h2>
+            <p>清風情報工科学院
+            <br>デザイン・コンピュータ学科
+            <br>IT・情報処理専攻
+            <br>システムエンジニアコース</p>
+        </section>
+
+        <section class="top-section" aria-labelledby="belief-title">
+            <h2 id="belief-title">大切にしていること</h2>
+            <!-- ↓【 】の部分を自分の言葉に書き換える（作るとき・チームで動くときのこだわりや信念） -->
+            <p class="lead-text">【ひとことで：例「使う人に話を聞いてから作る」のような一文】</p>
+            <p>【そう考えるようになったきっかけや、実際にそうした場面を2〜3文で】</p>
+        </section>
+
+        <section class="top-section" aria-labelledby="career-title">
+            <h2 id="career-title">実績・担当した業務</h2>
+            <ul class="career-list">
+                <li>
+                    <p class="career-name"><a href="./works/work.html?id=job-support">就活支援アプリ</a><span>進級制作・5人チーム</span></p>
+                    <p>フロントエンドの画面制作、スケジュール管理、発表、企業ヒアリングを担当</p>
+                </li>
+                <li>
+                    <p class="career-name"><a href="./works/work.html?id=portfolio">就活ポートフォリオ</a><span>個人制作</span></p>
+                    <p>設計から実装までを一人で担当</p>
+                </li>
+            </ul>
+            <!-- 受賞歴やアルバイト・学外での経験があれば、<li> を増やして書く -->
+        </section>
+
+        <section class="top-section" aria-labelledby="certs-title">
+            <h2 id="certs-title">資格</h2>
+            <!-- 資格を追加するときは <li> を1行増やす。勉強中のものは日付の欄を「勉強中」にして、受験予定の時期を書く -->
+            <ul class="certs-list">
+                <li><span class="cert-date">2023年10月</span><span class="cert-name">文書デザイン検定試験 1級 合格<span class="cert-org">日本情報処理検定協会</span></span></li>
+                <li><span class="cert-date">2024年10月</span><span class="cert-name">情報処理技能検定試験（表計算） 1級 合格<span class="cert-org">日本情報処理検定協会</span></span></li>
+                <li><span class="cert-date">2025年9月</span><span class="cert-name">金融リテラシー検定 合格<span class="cert-org">一般社団法人金融財政事情研究会</span></span></li>
+                <li><span class="cert-date">2025年10月</span><span class="cert-name">ITパスポート試験 合格</span></li>
+                <li><span class="cert-date">2026年3月</span><span class="cert-name">Microsoft Office Specialist Associate（Microsoft 365） 認定</span></li>
+            </ul>
+        </section>
+
+        <section class="top-section" aria-labelledby="hobby-title">
+            <h2 id="hobby-title">趣味</h2>
+            <!-- 趣味を増やすときは <li> を1行増やす -->
+            <ul class="stack" aria-label="趣味の一覧">
+                <li class="badge">サウナ</li>
+                <li class="badge">リアル脱出ゲーム</li>
+                <li class="badge">野球</li>
+                <li class="badge">料理</li>
+                <li class="badge">ゲーム</li>
+            </ul>
+        </section>
+
+        <nav class="page-next" aria-label="次のページ">
+            <a href="./skills.html">次へ：スキル</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>最終更新：<time id="updated"></time></p>
+    </footer>
+
+    <script src="./js/site.js"></script>
+</body>
+</html>
