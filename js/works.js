@@ -100,7 +100,7 @@ export const works = [
         role: "フロントエンド・進行管理",
         roleDetail: "フロントエンドの画面制作、スケジュール管理、発表、サイト内に掲載する動画の使用許可をお願いするなどを担当しました。",
         effort: "1年次の進級制作で初めてチーム開発を経験しました。画面制作に加えてスケジュール管理と発表を担当し、サイトに載せる動画の使用許可を自分で依頼するなど、制作以外の調整にも取り組みました。",
-        technologies: ["HTML", "CSS", "JavaScript"],
+        technologies: ["PHP", "SQL", "HTML", "CSS", "JavaScript", "Python","GitHub"],
         image: null,
         imageAlt: "",
         demoUrl: null,
